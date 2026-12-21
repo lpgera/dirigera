@@ -15,6 +15,7 @@ import type { OpenCloseSensorAttributes } from './OpenCloseSensor.ts'
 import type { OutletAttributes } from './Outlet.ts'
 import type { RepeaterAttributes } from './Repeater.ts'
 import type { SpeakerAttributes } from './Speaker.ts'
+import type { ThermostatAttributes } from './Thermostat.ts'
 import type { WaterSensorAttributes } from './WaterSensor.ts'
 
 export interface CommonDeviceAttributes {
@@ -93,6 +94,7 @@ export interface Device {
     | 'outlet'
     | 'repeater'
     | 'speaker'
+    | 'thermostat'
     | 'waterSensor'
   createdAt: string
   isReachable: boolean
@@ -115,6 +117,7 @@ export interface Device {
     Partial<OutletAttributes> &
     Partial<RepeaterAttributes> &
     Partial<SpeakerAttributes> &
+    Partial<ThermostatAttributes> &
     Partial<WaterSensorAttributes>
   capabilities: Capabilities
   room?: Room

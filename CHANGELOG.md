@@ -9,6 +9,7 @@
 - Add support for `commands` and `undoAllowedDuration` when creating and updating scenes.
 - Extend the `Scene` type with the `windDownScene` type, the `startAdaptiveLight` and `playPlayItem` commands, all
   built-in audio clips, and the `delay`, `conditions`, `edgeTrigger` and additional notification types of event triggers.
+- Add support for LILJEBAGGE thermostats by introducing the `client.thermostats` API and the `Thermostat` type.
 - Update dependencies.
 
 ## [2.1.0](https://github.com/lpgera/dirigera/compare/v2.0.2...v2.1.0) - 2026-11-22

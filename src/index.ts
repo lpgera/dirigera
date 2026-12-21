@@ -28,6 +28,7 @@ import environmentSensors from './api/environmentSensors.ts'
 import openCloseSensors from './api/openCloseSensors.ts'
 import waterSensors from './api/waterSensors.ts'
 import electricalSensors from './api/electricalSensors.ts'
+import thermostats from './api/thermostats.ts'
 import deviceSets from './api/deviceSets.ts'
 import rooms from './api/rooms.ts'
 import scenes from './api/scenes.ts'
@@ -58,6 +59,7 @@ export type { Repeater } from './types/device/Repeater.ts'
 export type { Room } from './types/Room.ts'
 export type { Scene } from './types/Scene.ts'
 export type { Speaker } from './types/device/Speaker.ts'
+export type { Thermostat } from './types/device/Thermostat.ts'
 export type { User } from './types/User.ts'
 export type { WaterSensor } from './types/device/WaterSensor.ts'
 
@@ -215,6 +217,7 @@ export async function createDirigeraClient({
     openCloseSensors: openCloseSensors(gotInstance),
     waterSensors: waterSensors(gotInstance),
     electricalSensors: electricalSensors(gotInstance),
+    thermostats: thermostats(gotInstance),
     deviceSets: deviceSets(gotInstance),
     rooms: rooms(gotInstance),
     scenes: scenes(gotInstance),

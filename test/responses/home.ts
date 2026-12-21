@@ -24,6 +24,7 @@ import { outlet1, outlet2 } from './outlet.ts'
 import { openCloseSensor } from './openCloseSensor.ts'
 import { repeater } from './repeater.ts'
 import { speaker } from './speaker.ts'
+import { thermostat } from './thermostat.ts'
 import { waterSensor } from './waterSensor.ts'
 import { hostUser, memberUser } from './user.ts'
 import { scene1, scene2 } from './scene.ts'
@@ -60,6 +61,7 @@ const home: Home = {
     openCloseSensor,
     repeater,
     speaker,
+    thermostat,
     waterSensor,
   ],
   users: [hostUser, memberUser],

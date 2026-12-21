@@ -28,6 +28,7 @@ contributions are welcome!
     - [Open/close sensors](#openclose-sensors)
     - [Repeaters](#repeaters)
     - [Speakers](#speakers)
+    - [Thermostats](#thermostats)
     - [Water sensors](#water-sensors)
   - [Device sets](#device-sets)
   - [Rooms](#rooms)
@@ -488,6 +489,35 @@ await client.speakers.setVolume({
 await client.speakers.setPlayback({
   id: 'YOUR_DEVICE_ID',
   playback: 'playbackPaused', // 'playbackPlaying' | 'playbackPaused' | 'playbackNext' | 'playbackPrevious'
+})
+```
+
+#### [Thermostats](./src/api/thermostats.ts)
+
+Not tested, feedback required.
+
+```typescript
+const thermostats = await client.thermostats.list()
+
+const thermostat = await client.thermostats.get({
+  id: 'YOUR_DEVICE_ID',
+})
+
+const {
+  thermostatLocalTemperature,
+  thermostatCalibrationStatus,
+  thermostatCalibrationError,
+  batteryPercentage,
+} = thermostat.attributes
+
+await client.thermostats.setTemperatureSetPoint({
+  id: 'YOUR_DEVICE_ID',
+  thermostatTemperatureSetPoint: 21.5, // in °C, between 5 and 35
+})
+
+await client.thermostats.setKeypadLockout({
+  id: 'YOUR_DEVICE_ID',
+  thermostatKeypadLockout: 'lockout1', // 'noLockout' | 'lockout1' | ... | 'lockout5'
 })
 ```
 
