@@ -881,7 +881,7 @@ const { id: eventTriggerSceneId } = await client.scenes.create({
   actions: [],
 })
 
-await client.scenese.delete({
+await client.scenes.delete({
   id: 'YOUR_SCENE_ID',
 })
 

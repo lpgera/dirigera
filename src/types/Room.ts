@@ -33,6 +33,7 @@ export interface Room {
     | 'ikea_green_no_63'
   icon:
     | 'rooms_arm_chair'
+    | 'rooms_band_aid'
     | 'rooms_bathtub'
     | 'rooms_bed'
     | 'rooms_bedside_table'
@@ -52,6 +53,7 @@ export interface Room {
     | 'rooms_door'
     | 'rooms_drill'
     | 'rooms_fence'
+    | 'rooms_fire_extinguisher'
     | 'rooms_fireplace'
     | 'rooms_fish'
     | 'rooms_flower'
@@ -62,6 +64,7 @@ export interface Room {
     | 'rooms_iron'
     | 'rooms_kitchen'
     | 'rooms_ladle'
+    | 'rooms_medic'
     | 'rooms_mobile'
     | 'rooms_motor_bike'
     | 'rooms_mower'

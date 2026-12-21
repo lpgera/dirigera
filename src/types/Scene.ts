@@ -59,6 +59,15 @@ type SunriseSunsetSceneTrigger = CommonSceneTriggerProperties & {
   nextTriggerAt?: string
 }
 
+type MotionSensorSceneTrigger = CommonSceneTriggerProperties & {
+  type: 'motionSensor'
+  trigger: {
+    days: string[]
+    deviceId: string
+  }
+  nextTriggerAt?: string
+}
+
 type ControllerSceneTrigger = CommonSceneTriggerProperties & {
   type: 'controller'
   trigger: {
@@ -124,6 +133,7 @@ type EventSceneTrigger = CommonSceneTriggerProperties & {
 type SceneTrigger =
   | TimeSceneTrigger
   | SunriseSunsetSceneTrigger
+  | MotionSensorSceneTrigger
   | ControllerSceneTrigger
   | AppSceneTrigger
   | EventSceneTrigger
@@ -141,8 +151,10 @@ export interface Scene {
       | 'scenes_cake'
       | 'scenes_clapper'
       | 'scenes_clean_sparkles'
+      | 'scenes_cold_drink_contents'
       | 'scenes_cutlery'
       | 'scenes_disco_ball'
+      | 'scenes_flame'
       | 'scenes_game_pad'
       | 'scenes_gift_bag'
       | 'scenes_gift_box'
@@ -158,6 +170,7 @@ export interface Scene {
       | 'scenes_painting'
       | 'scenes_popcorn'
       | 'scenes_pot_with_lid'
+      | 'scenes_snowflake'
       | 'scenes_speaker_generic'
       | 'scenes_spray_bottle'
       | 'scenes_suitcase'
