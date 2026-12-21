@@ -1,7 +1,7 @@
 {
   "name": "dirigera",
   "version": "2.1.0",
-  "description": "A TypeScript client for IKEA's DIRIGERA smart home hub",
+  "description": "Unofficial TypeScript client for the IKEA DIRIGERA smart home hub",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -33,6 +33,10 @@
     "dirigera",
     "iot",
     "smarthome",
+    "smart-home",
+    "home-automation",
+    "ikea-dirigera",
+    "home-smart",
     "matter",
     "thread",
     "typescript"
