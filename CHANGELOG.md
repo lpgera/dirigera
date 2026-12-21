@@ -6,6 +6,9 @@
   type and the `adaptiveProfileCreated`, `adaptiveProfileUpdated` and `adaptiveProfileDeleted` events.
 - Add methods for applying adaptive profiles to lights, device sets and rooms, and for setting the `deviceOnBehavior`
   attribute of lights.
+- Add support for `commands` and `undoAllowedDuration` when creating and updating scenes.
+- Extend the `Scene` type with the `windDownScene` type, the `startAdaptiveLight` and `playPlayItem` commands, all
+  built-in audio clips, and the `delay`, `conditions`, `edgeTrigger` and additional notification types of event triggers.
 - Update dependencies.
 
 ## [2.1.0](https://github.com/lpgera/dirigera/compare/v2.0.2...v2.1.0) - 2026-11-22

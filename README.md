@@ -614,9 +614,11 @@ await client.rooms.setAdaptiveProfile({
 Scenes are a very powerful way to set up automations. Scenes can be triggered by using the application, at a scheduled
 time, at sunset/sunrise, by a button press on a shortcut controller or by a device event, such as an open/close sensor
 being triggered. Scenes can optionally also be ended at a scheduled time, a duration after they are triggered or at
-sunrise/sunset. The actions can set the attributes of devices or device sets, such as turning on a light.
+sunrise/sunset. The actions can set the attributes of devices or device sets, such as turning on a light. The commands
+can gradually transition lights, start an adaptive profile, or play audio clips and music on speakers. The types
+`wakeUpScene` and `windDownScene` only support the `transitionLight` command.
 
-For a list of available icons check out [Scene.ts](./src/types/Scene.ts).
+For a list of available icons, triggers, commands and audio clips check out [Scene.ts](./src/types/Scene.ts).
 
 ```typescript
 const scenes = await client.scenes.list()
@@ -687,10 +689,102 @@ const { id: timeTriggerSceneId } = await client.scenes.create({
   ],
 })
 
+// wake-up scene, gradually turns on a light
+const { id: wakeUpSceneId } = await client.scenes.create({
+  info: {
+    name: 'A_CUSTOM_NAME',
+    icon: 'scenes_wake_up',
+  },
+  type: 'wakeUpScene',
+  triggers: [
+    {
+      type: 'time',
+      trigger: {
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        time: '08:00',
+      },
+    },
+  ],
+  actions: [],
+  commands: [
+    {
+      type: 'device',
+      id: 'YOUR_DEVICE_ID',
+      enabled: true,
+      commands: [
+        {
+          type: 'transitionLight',
+          duration: 1200, // in seconds
+          startState: { isOn: true, lightLevel: 1, colorTemperature: 2200 },
+          endState: { isOn: true, lightLevel: 100, colorTemperature: 4000 },
+        },
+      ],
+    },
+  ],
+  undoAllowedDuration: 60, // optional, in seconds, defaults to 30
+})
+
+// plays a built-in audio clip on a speaker
+const { id: audioClipSceneId } = await client.scenes.create({
+  info: {
+    name: 'A_CUSTOM_NAME',
+    icon: 'scenes_music_note',
+  },
+  type: 'userScene',
+  actions: [],
+  commands: [
+    {
+      type: 'device',
+      id: 'YOUR_DEVICE_ID',
+      enabled: true,
+      commands: [
+        {
+          type: 'playAudioClipByName',
+          playAudioClipName: 'ikea://wakeup/05_alt_piano',
+          volume: 20,
+        },
+      ],
+    },
+  ],
+})
+
+// triggered by a device event, 10 minutes after the CO2 level rises above 1000 ppm
+const { id: eventTriggerSceneId } = await client.scenes.create({
+  info: {
+    name: 'A_CUSTOM_NAME',
+    icon: 'scenes_leaf',
+  },
+  type: 'customScene',
+  triggers: [
+    {
+      type: 'event',
+      edgeTrigger: true,
+      trigger: {
+        days: [],
+        deviceId: 'YOUR_DEVICE_ID',
+        filter: { attribute: { currentCO2: null } },
+        conditions: [
+          {
+            type: 'attribute',
+            comparator: '>', // '==' | '!=' | '>' | '>=' | '<' | '<='
+            attribute: { currentCO2: 1000 },
+            deviceId: 'YOUR_DEVICE_ID',
+          },
+        ],
+        // optional, duration is in seconds, { type: 'cancel' } cancels the scheduled trigger
+        delay: { type: 'schedule', duration: 600 },
+        notifications: [{ type: 'carbonDioxideAlert' }], // optional
+      },
+    },
+  ],
+  actions: [],
+})
+
 await client.scenese.delete({
   id: 'YOUR_SCENE_ID',
 })
 
+// omitted commands are removed and an omitted undoAllowedDuration is reset to the default
 await client.scenes.update({
   id: 'YOUR_SCENE_ID',
   // ... all the fields from the create method

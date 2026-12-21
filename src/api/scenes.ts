@@ -24,7 +24,10 @@ export default (got: Got) => {
       type,
       actions,
       triggers,
-    }: Pick<Scene, 'info' | 'type' | 'actions' | 'triggers'>) {
+      commands,
+      undoAllowedDuration,
+    }: Pick<Scene, 'info' | 'type' | 'actions' | 'triggers'> &
+      Partial<Pick<Scene, 'commands' | 'undoAllowedDuration'>>) {
       return await got
         .post(`scenes`, {
           json: {
@@ -32,6 +35,8 @@ export default (got: Got) => {
             type,
             actions,
             triggers,
+            commands,
+            undoAllowedDuration,
           },
         })
         .json<{ id: string }>()
@@ -47,7 +52,10 @@ export default (got: Got) => {
       type,
       actions,
       triggers,
-    }: Pick<Scene, 'id' | 'info' | 'type' | 'actions' | 'triggers'>) {
+      commands,
+      undoAllowedDuration,
+    }: Pick<Scene, 'id' | 'info' | 'type' | 'actions' | 'triggers'> &
+      Partial<Pick<Scene, 'commands' | 'undoAllowedDuration'>>) {
       await got
         .put(`scenes/${id}`, {
           json: {
@@ -55,6 +63,8 @@ export default (got: Got) => {
             type,
             actions,
             triggers,
+            commands,
+            undoAllowedDuration,
           },
         })
         .json()
