@@ -2,7 +2,7 @@
 
 ## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.1.0...HEAD)
 
--
+- Update dependencies.
 
 ## [2.1.0](https://github.com/lpgera/dirigera/compare/v2.0.2...v2.1.0) - 2026-11-22
 
