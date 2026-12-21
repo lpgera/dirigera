@@ -11,6 +11,10 @@ export default (got: Got) => {
       return await got.get(`devices/${id}`).json<Device>()
     },
 
+    async delete({ id }: { id: string }) {
+      await got.delete(`devices/${id}`)
+    },
+
     async setCustomName({
       id,
       customName,

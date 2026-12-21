@@ -35,6 +35,7 @@ contributions are welcome!
   - [Scenes](#scenes)
   - [Adaptive profiles](#adaptive-profiles)
   - [Music](#music)
+  - [Activity log](#activity-log)
   - [Users](#users)
   - [Update events](#update-events)
 - [Troubleshooting](#troubleshooting)
@@ -139,6 +140,15 @@ const hubStatus = await client.hub.status()
 await client.hub.checkFirmwareUpdate()
 
 await client.hub.installFirmwareUpdate()
+
+// allows new devices to join for 10 minutes
+await client.hub.startPairing({
+  id: 'YOUR_HUB_ID', // the id returned by client.hub.status()
+})
+
+await client.hub.stopPairing({
+  id: 'YOUR_HUB_ID',
+})
 ```
 
 ### [Devices](./src/api/devices.ts)
@@ -149,6 +159,11 @@ Generic device API.
 const devices = await client.devices.list()
 
 const device = await client.devices.get({
+  id: 'YOUR_DEVICE_ID',
+})
+
+// removes the device from the hub, it has to be paired again to be used
+await client.devices.delete({
   id: 'YOUR_DEVICE_ID',
 })
 
@@ -245,6 +260,12 @@ const controller = await client.controllers.get({
 await client.controllers.setControlMode({
   id: 'YOUR_DEVICE_ID',
   controlMode: 'light', // 'light' | 'speaker' | 'blind' | 'shortcut'
+})
+
+// Link a remote to the devices it controls. Provide every target, not just the new ones.
+await client.controllers.setTargets({
+  id: 'YOUR_DEVICE_ID',
+  targetIds: ['YOUR_LIGHT_ID'],
 })
 ```
 
@@ -474,6 +495,8 @@ const repeater = await client.repeaters.get({
 
 #### [Speakers](./src/api/speakers.ts)
 
+For a list of available audio clips check out [AudioClipName.ts](./src/types/AudioClipName.ts).
+
 ```typescript
 const speakers = await client.speakers.list()
 
@@ -489,6 +512,12 @@ await client.speakers.setVolume({
 await client.speakers.setPlayback({
   id: 'YOUR_DEVICE_ID',
   playback: 'playbackPaused', // 'playbackPlaying' | 'playbackPaused' | 'playbackNext' | 'playbackPrevious'
+})
+
+await client.speakers.playAudioClip({
+  id: 'YOUR_DEVICE_ID',
+  name: 'ikea://notify/09_notification',
+  volume: 20, // between 0 and 100
 })
 ```
 
@@ -648,7 +677,8 @@ sunrise/sunset. The actions can set the attributes of devices or device sets, su
 can gradually transition lights, start an adaptive profile, or play audio clips and music on speakers. The types
 `wakeUpScene` and `windDownScene` only support the `transitionLight` command.
 
-For a list of available icons, triggers, commands and audio clips check out [Scene.ts](./src/types/Scene.ts).
+For a list of available icons, triggers and commands check out [Scene.ts](./src/types/Scene.ts), for audio clips check
+out [AudioClipName.ts](./src/types/AudioClipName.ts).
 
 ```typescript
 const scenes = await client.scenes.list()
@@ -868,6 +898,17 @@ await client.adaptiveProfiles.update({
 
 ```typescript
 const music = await client.music.get()
+```
+
+### [Activity log](./src/api/activityLog.ts)
+
+Lists past device activity, such as an open/close sensor being opened or closed, newest first.
+
+```typescript
+const activityLog = await client.activityLog.list({
+  deviceId: 'YOUR_DEVICE_ID', // optional
+  limit: 10, // optional
+})
 ```
 
 ### [Users](./src/api/users.ts)

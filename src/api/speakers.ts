@@ -1,4 +1,5 @@
 import type { Got } from 'got'
+import type { AudioClipName } from '../types/AudioClipName.ts'
 import type { Device } from '../types/device/Device.ts'
 import type { Speaker } from '../types/device/Speaker.ts'
 
@@ -47,6 +48,25 @@ export default (got: Got) => {
               },
             },
           ],
+        })
+        .json()
+    },
+
+    async playAudioClip({
+      id,
+      name,
+      volume,
+    }: {
+      id: string
+      name: AudioClipName
+      volume: number
+    }) {
+      await got
+        .put(`devices/${id}/playAudioClipByName`, {
+          json: {
+            name,
+            volume,
+          },
         })
         .json()
     },

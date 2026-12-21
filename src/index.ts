@@ -34,11 +34,14 @@ import rooms from './api/rooms.ts'
 import scenes from './api/scenes.ts'
 import adaptiveProfiles from './api/adaptiveProfiles.ts'
 import music from './api/music.ts'
+import activityLog from './api/activityLog.ts'
 import users from './api/users.ts'
 
 export type DirigeraClient = Awaited<ReturnType<typeof createDirigeraClient>>
+export type { ActivityLogEntry } from './types/ActivityLogEntry.ts'
 export type { AdaptiveProfile } from './types/AdaptiveProfile.ts'
 export type { AirPurifier } from './types/device/AirPurifier.ts'
+export type { AudioClipName } from './types/AudioClipName.ts'
 export type { Blinds } from './types/device/Blinds.ts'
 export type { Capabilities } from './types/Capabilities.ts'
 export type { Controller } from './types/device/Controller.ts'
@@ -223,6 +226,7 @@ export async function createDirigeraClient({
     scenes: scenes(gotInstance),
     adaptiveProfiles: adaptiveProfiles(gotInstance),
     music: music(gotInstance),
+    activityLog: activityLog(gotInstance),
     users: users(gotInstance),
     startListeningForUpdates(callback: (updateEvent: Event) => void) {
       if (!accessToken) {

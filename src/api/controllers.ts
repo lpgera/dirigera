@@ -36,5 +36,15 @@ export default (got: Got) => {
         })
         .json()
     },
+
+    async setTargets({ id, targetIds }: { id: string; targetIds: string[] }) {
+      await got
+        .put(`remoteLinks/${id}/targets`, {
+          json: {
+            targetIds,
+          },
+        })
+        .json()
+    },
   }
 }

@@ -14,5 +14,35 @@ export default (got: Got) => {
     async installFirmwareUpdate() {
       await got.put(`hub/ota/update`).json()
     },
+
+    async startPairing({ id }: { id: string }) {
+      await got
+        .patch(`devices/${id}`, {
+          json: [
+            {
+              attributes: {
+                permittingJoin: true,
+              },
+              period: 600,
+            },
+          ],
+        })
+        .json()
+    },
+
+    async stopPairing({ id }: { id: string }) {
+      await got
+        .patch(`devices/${id}`, {
+          json: [
+            {
+              attributes: {
+                permittingJoin: false,
+              },
+              period: 0,
+            },
+          ],
+        })
+        .json()
+    },
   }
 }
