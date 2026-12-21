@@ -477,17 +477,17 @@ await client.outlets.setStartupOnOff({
   startupOnOff: 'startOn', // 'startOn' | 'startPrevious' | 'startToggle'
 })
 
-await client.outlet.setStatusLight({
+await client.outlets.setStatusLight({
   id: 'YOUR_DEVICE_ID',
   statusLight: true, // true disables the status light, false enables it ¯\_(ツ)_/¯
 })
 
-await client.outlet.setChildLock({
+await client.outlets.setChildLock({
   id: 'YOUR_DEVICE_ID',
   childLock: true,
 })
 
-await client.outlet.resetEnergyConsumption({
+await client.outlets.resetEnergyConsumption({
   id: 'YOUR_DEVICE_ID',
 })
 ```
