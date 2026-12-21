@@ -1,5 +1,6 @@
 import type { Got } from 'got'
 import type { Hub } from '../types/device/Hub.ts'
+import type { MatterBridge } from '../types/MatterBridge.ts'
 
 export default (got: Got) => {
   return {
@@ -43,6 +44,20 @@ export default (got: Got) => {
           ],
         })
         .json()
+    },
+
+    async matterBridgeStatus() {
+      return await got.get(`hub/matter-bridge`).json<MatterBridge>()
+    },
+
+    async startMatterBridgePairing() {
+      return await got
+        .put(`hub/matter-bridge/pairing`, {
+          json: {
+            timeout: 300,
+          },
+        })
+        .json<MatterBridge>()
     },
   }
 }

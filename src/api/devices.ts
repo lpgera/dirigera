@@ -99,5 +99,11 @@ export default (got: Got) => {
         })
         .json()
     },
+
+    async startMatterSharing({ id }: { id: string }) {
+      return await got
+        .put(`devices/${id}/matter/sharing`)
+        .json<{ setupCode: string; qrCode: string }>()
+    },
   }
 }

@@ -14,6 +14,10 @@
 - Add `client.devices.setAttributesForAll` for controlling all devices of a type.
 - Add `client.hub.startPairing` and `client.hub.stopPairing`.
 - Add `client.speakers.playAudioClip` and the `AudioClipName` type.
+- Add `client.speakers.setPlaybackAudio`, `client.speakers.setPlaybackModes` and `client.speakers.setAudioGroup` for
+  playing favorites and playlists, setting shuffle, repeat and crossfade, and grouping speakers.
+- Add `client.devices.startMatterSharing` for sharing Matter devices with other ecosystems.
+- Add `client.hub.matterBridgeStatus`, `client.hub.startMatterBridgePairing` and the `MatterBridge` type.
 - Add `client.controllers.setTargets` for linking remotes to devices.
 - Add support for the activity log by introducing the `client.activityLog` API and the `ActivityLogEntry` type.
 - Update dependencies.

@@ -149,6 +149,13 @@ await client.hub.startPairing({
 await client.hub.stopPairing({
   id: 'YOUR_HUB_ID',
 })
+
+// the Matter bridge exposes the devices of the hub to other Matter ecosystems
+const matterBridge = await client.hub.matterBridgeStatus()
+
+// allows another Matter ecosystem to pair with the bridge for 5 minutes
+const { integrationManualPairingCode, integrationPairingPayload } =
+  await client.hub.startMatterBridgePairing()
 ```
 
 ### [Devices](./src/api/devices.ts)
@@ -196,6 +203,11 @@ await client.devices.startIdentifying({
 })
 
 await client.devices.stopIdentifying({
+  id: 'YOUR_DEVICE_ID',
+})
+
+// shares a Matter device with another Matter ecosystem
+const { setupCode, qrCode } = await client.devices.startMatterSharing({
   id: 'YOUR_DEVICE_ID',
 })
 ```
@@ -521,6 +533,26 @@ await client.speakers.setVolume({
 await client.speakers.setPlayback({
   id: 'YOUR_DEVICE_ID',
   playback: 'playbackPaused', // 'playbackPlaying' | 'playbackPaused' | 'playbackNext' | 'playbackPrevious'
+})
+
+// plays a favorite or a playlist
+await client.speakers.setPlaybackAudio({
+  id: 'YOUR_DEVICE_ID',
+  playItemId: 'YOUR_FAVORITE_OR_PLAYLIST_ID', // the ids are returned by client.music.get()
+})
+
+// check the playbackAvailableActions attribute for the modes supported by the current audio
+await client.speakers.setPlaybackModes({
+  id: 'YOUR_DEVICE_ID',
+  shuffle: true, // optional
+  repeat: 'playlist', // optional, 'off' | 'playItem' | 'playlist'
+  crossfade: false, // optional
+})
+
+// joins the group of another speaker
+await client.speakers.setAudioGroup({
+  id: 'YOUR_DEVICE_ID',
+  audioGroup: 'YOUR_AUDIO_GROUP_ID', // the audioGroup attribute of the other speaker, null leaves the group
 })
 
 await client.speakers.playAudioClip({
@@ -953,7 +985,7 @@ For a list of available event types, check out [Event.ts](./src/types/event/Even
 <details>
   <summary>Error: self-signed certificate in certificate chain</summary>
 
-The DIRIGERA hub uses a self-signed certificate for HTTPS. By default this library verifies the certificate, which may
+The DIRIGERA hub uses a self-signed certificate for HTTPS. By default, this library verifies the certificate, which may
 cause issues if it changes on the hub for any reason. If you encounter this error you can disable the certificate
 verification by:
 

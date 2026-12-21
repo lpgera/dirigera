@@ -45,7 +45,7 @@ export interface SpeakerAttributes
   }
   playbackModes: {
     crossfade: boolean
-    repeat: string
+    repeat: 'off' | 'playItem' | 'playlist'
     shuffle: boolean
   }
   volume: number

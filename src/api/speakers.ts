@@ -52,6 +52,75 @@ export default (got: Got) => {
         .json()
     },
 
+    async setPlaybackAudio({
+      id,
+      playItemId,
+    }: {
+      id: string
+      playItemId: string
+    }) {
+      await got
+        .patch(`devices/${id}`, {
+          json: [
+            {
+              attributes: {
+                playbackAudio: {
+                  playItem: {
+                    id: playItemId,
+                  },
+                },
+              },
+            },
+          ],
+        })
+        .json()
+    },
+
+    async setPlaybackModes({
+      id,
+      shuffle,
+      repeat,
+      crossfade,
+    }: {
+      id: string
+    } & Partial<Speaker['attributes']['playbackModes']>) {
+      await got
+        .patch(`devices/${id}`, {
+          json: [
+            {
+              attributes: {
+                playbackModes: {
+                  shuffle,
+                  repeat,
+                  crossfade,
+                },
+              },
+            },
+          ],
+        })
+        .json()
+    },
+
+    async setAudioGroup({
+      id,
+      audioGroup,
+    }: {
+      id: string
+      audioGroup: string | null
+    }) {
+      await got
+        .patch(`devices/${id}`, {
+          json: [
+            {
+              attributes: {
+                audioGroup: audioGroup ?? '',
+              },
+            },
+          ],
+        })
+        .json()
+    },
+
     async playAudioClip({
       id,
       name,
