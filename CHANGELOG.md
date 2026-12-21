@@ -2,7 +2,7 @@
 
 ## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.2.0...HEAD)
 
--
+- Update vulnerable dependency.
 
 ## [2.2.0](https://github.com/lpgera/dirigera/compare/v2.1.0...v2.2.0) - 2026-12-21
 
