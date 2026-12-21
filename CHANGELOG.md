@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.1.0...HEAD)
+## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.2.0...HEAD)
+
+-
+
+## [2.2.0](https://github.com/lpgera/dirigera/compare/v2.1.0...v2.2.0) - 2026-12-21
 
 - Add support for adaptive lighting profiles by introducing the `client.adaptiveProfiles` API, the `AdaptiveProfile`
   type and the `adaptiveProfileCreated`, `adaptiveProfileUpdated` and `adaptiveProfileDeleted` events.
@@ -16,6 +20,7 @@
 - Add `client.speakers.playAudioClip` and the `AudioClipName` type.
 - Add `client.speakers.setPlaybackAudio`, `client.speakers.setPlaybackModes` and `client.speakers.setAudioGroup` for
   playing favorites and playlists, setting shuffle, repeat and crossfade, and grouping speakers.
+- Add stricter typing for the `repeat` playback mode of speakers.
 - Add `client.devices.startMatterSharing` for sharing Matter devices with other ecosystems.
 - Add `client.hub.matterBridgeStatus`, `client.hub.startMatterBridgePairing` and the `MatterBridge` type.
 - Add `client.controllers.setTargets` for linking remotes to devices.
