@@ -59,6 +59,7 @@ export default (got: Got) => {
       deviceType?: Device['deviceType']
       isOn: boolean
     }) {
+      // the endpoint is inconsistent on the hub, it uses "set" instead of "room" like the other endpoints
       await got
         .patch(`devices/set/${id}`, {
           searchParams: {

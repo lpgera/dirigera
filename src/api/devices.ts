@@ -56,6 +56,30 @@ export default (got: Got) => {
         .json()
     },
 
+    async setAttributesForAll({
+      deviceType,
+      attributes,
+      transitionTime,
+    }: {
+      deviceType: Device['deviceType']
+      attributes: Partial<Device['attributes']>
+      transitionTime?: number
+    }) {
+      await got
+        .patch(`devices/all`, {
+          searchParams: {
+            deviceType,
+          },
+          json: [
+            {
+              attributes,
+              transitionTime,
+            },
+          ],
+        })
+        .json()
+    },
+
     async startIdentifying({ id }: { id: string }) {
       await got
         .put(`devices/${id}/identify`, {

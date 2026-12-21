@@ -182,6 +182,15 @@ await client.devices.setAttributes({
   transitionTime: 5000, // optional, in milliseconds
 })
 
+// sets attributes on every device of the given type in the home
+await client.devices.setAttributesForAll({
+  deviceType: 'light',
+  attributes: {
+    isOn: false,
+  },
+  transitionTime: 5000, // optional, in milliseconds
+})
+
 await client.devices.startIdentifying({
   id: 'YOUR_DEVICE_ID',
 })

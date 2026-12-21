@@ -11,6 +11,7 @@
   built-in audio clips, and the `delay`, `conditions`, `edgeTrigger` and additional notification types of event triggers.
 - Add support for LILJEBAGGE thermostats by introducing the `client.thermostats` API and the `Thermostat` type.
 - Add `client.devices.delete` for removing devices.
+- Add `client.devices.setAttributesForAll` for controlling all devices of a type.
 - Add `client.hub.startPairing` and `client.hub.stopPairing`.
 - Add `client.speakers.playAudioClip` and the `AudioClipName` type.
 - Add `client.controllers.setTargets` for linking remotes to devices.
