@@ -53,7 +53,8 @@ export interface GenericSwitch extends CommonControllerProperties {
     IdentifiableDeviceAttributes & {
       switchGroup?: number
       switchLabel: string
-      controlMode: 'light' | 'speaker' | 'blind' | 'shortcut'
+      controlMode: 'light' | 'speaker' | 'blind' | 'shortcut' | 'notConfigured'
+      relativePosition?: ('top' | 'bottom' | 'left' | 'right' | 'middle')[]
       batteryPercentage: number
     }
 }

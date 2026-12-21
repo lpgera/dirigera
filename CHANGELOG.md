@@ -2,7 +2,12 @@
 
 ## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.2.1...HEAD)
 
--
+- Add support for `motionSensor` scene triggers.
+- Add missing room icons (`rooms_band_aid`, `rooms_fire_extinguisher`, `rooms_medic`) and scene icons
+  (`scenes_cold_drink_contents`, `scenes_flame`, `scenes_snowflake`).
+- Add the `notConfigured` control mode and the `relativePosition` attribute to controllers.
+- Add the `sunPosition` attribute to the hub and `label` to the `remotePressEvent` event.
+- Fix the outlet examples in the README, which used `client.outlet` instead of `client.outlets`.
 
 ## [2.2.1](https://github.com/lpgera/dirigera/compare/v2.2.0...v2.2.1) - 2026-12-21
 

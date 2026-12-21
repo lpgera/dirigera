@@ -194,6 +194,7 @@ export const dualButtonController: Controller = {
     identifyPeriod: 0,
     identifyStarted: '2000-01-01T00:00:00.000Z',
     switchLabel: 'button 1',
+    relativePosition: ['top'],
     customName: 'BILRESA dual button',
     firmwareVersion: '1.8.5',
     hardwareVersion: 'P2.0',

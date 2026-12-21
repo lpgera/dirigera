@@ -44,6 +44,7 @@ export const hub: Hub = {
     timezone: 'Europe/Zurich',
     nextSunSet: '2000-01-01T00:00:00.000Z',
     nextSunRise: '2000-01-01T00:00:00.000Z',
+    sunPosition: 'sunUp',
     homestate: 'home',
     countryCode: 'XZ',
     coordinates: {

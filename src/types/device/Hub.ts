@@ -26,6 +26,7 @@ export interface HubAttributes
   timezone: string
   nextSunSet: string
   nextSunRise: string
+  sunPosition?: 'sunUp' | 'sunDown'
   homestate: string
   countryCode: string
   coordinates: {

@@ -4,6 +4,7 @@ export type RemotePressEvent = {
   type: 'remotePressEvent'
   data: {
     id: string
+    label?: string
     clickPattern: 'singlePress' | 'doublePress' | 'longPress'
   }
 } & CommonEventProperties
