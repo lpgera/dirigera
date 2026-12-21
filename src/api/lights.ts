@@ -122,5 +122,70 @@ export default (got: Got) => {
         })
         .json()
     },
+
+    async setAdaptiveProfile({
+      id,
+      adaptiveProfileId,
+    }: {
+      id: string
+      adaptiveProfileId: string | null
+    }) {
+      await got
+        .patch(`devices/${id}`, {
+          json: [
+            {
+              adaptiveProfile:
+                adaptiveProfileId === null
+                  ? {}
+                  : { id: adaptiveProfileId, active: true },
+            },
+          ],
+        })
+        .json()
+    },
+
+    async setAdaptiveProfileForAll({
+      adaptiveProfileId,
+    }: {
+      adaptiveProfileId: string | null
+    }) {
+      await got
+        .patch(`devices/all`, {
+          searchParams: {
+            deviceType: 'light',
+          },
+          json: [
+            {
+              adaptiveProfile:
+                adaptiveProfileId === null
+                  ? {}
+                  : { id: adaptiveProfileId, active: true },
+            },
+          ],
+        })
+        .json()
+    },
+
+    async setDeviceOnBehavior({
+      id,
+      deviceOnBehavior,
+    }: {
+      id: string
+      deviceOnBehavior:
+        | { behavior: 'adaptiveProfile'; profileId: string }
+        | { behavior: 'lastValue' }
+    }) {
+      await got
+        .patch(`devices/${id}`, {
+          json: [
+            {
+              attributes: {
+                deviceOnBehavior,
+              },
+            },
+          ],
+        })
+        .json()
+    },
   }
 }

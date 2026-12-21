@@ -2,6 +2,10 @@
 
 ## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.1.0...HEAD)
 
+- Add support for adaptive lighting profiles by introducing the `client.adaptiveProfiles` API, the `AdaptiveProfile`
+  type and the `adaptiveProfileCreated`, `adaptiveProfileUpdated` and `adaptiveProfileDeleted` events.
+- Add methods for applying adaptive profiles to lights, device sets and rooms, and for setting the `deviceOnBehavior`
+  attribute of lights.
 - Update dependencies.
 
 ## [2.1.0](https://github.com/lpgera/dirigera/compare/v2.0.2...v2.1.0) - 2026-11-22

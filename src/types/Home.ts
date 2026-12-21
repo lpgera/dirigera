@@ -4,6 +4,7 @@ import type { Music } from './Music.ts'
 import type { Hub } from './device/Hub.ts'
 import type { DeviceSet } from './DeviceSet.ts'
 import type { Scene } from './Scene.ts'
+import type { AdaptiveProfile } from './AdaptiveProfile.ts'
 import type { Device } from './device/Device.ts'
 
 export interface Home {
@@ -15,4 +16,5 @@ export interface Home {
   rooms: Room[]
   deviceSets: DeviceSet[]
   music: Music
+  adaptiveProfiles: AdaptiveProfile[]
 }

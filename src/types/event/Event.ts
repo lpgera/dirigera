@@ -1,3 +1,6 @@
+import type { AdaptiveProfileCreatedEvent } from './AdaptiveProfileCreatedEvent.ts'
+import type { AdaptiveProfileDeletedEvent } from './AdaptiveProfileDeletedEvent.ts'
+import type { AdaptiveProfileUpdatedEvent } from './AdaptiveProfileUpdatedEvent.ts'
 import type { DeviceAddedEvent } from './DeviceAddedEvent.ts'
 import type { DeviceConfigurationChangedEvent } from './DeviceConfigurationChangedEvent.ts'
 import type { DeviceDiscoveredEvent } from './DeviceDiscoveredEvent.ts'
@@ -29,6 +32,9 @@ export interface CommonEventProperties {
 }
 
 export type Event =
+  | AdaptiveProfileCreatedEvent
+  | AdaptiveProfileDeletedEvent
+  | AdaptiveProfileUpdatedEvent
   | DeviceAddedEvent
   | DeviceConfigurationChangedEvent
   | DeviceDiscoveredEvent

@@ -32,6 +32,7 @@ contributions are welcome!
   - [Device sets](#device-sets)
   - [Rooms](#rooms)
   - [Scenes](#scenes)
+  - [Adaptive profiles](#adaptive-profiles)
   - [Music](#music)
   - [Users](#users)
   - [Update events](#update-events)
@@ -326,6 +327,24 @@ await client.lights.setStartupOnOff({
   id: 'YOUR_DEVICE_ID',
   startupOnOff: 'startOn', // 'startOn' | 'startPrevious' | 'startToggle'
 })
+
+await client.lights.setAdaptiveProfile({
+  id: 'YOUR_DEVICE_ID',
+  adaptiveProfileId: 'YOUR_ADAPTIVE_PROFILE_ID', // null removes the adaptive profile
+})
+
+// applies to every light
+await client.lights.setAdaptiveProfileForAll({
+  adaptiveProfileId: 'YOUR_ADAPTIVE_PROFILE_ID', // null removes the adaptive profile
+})
+
+await client.lights.setDeviceOnBehavior({
+  id: 'YOUR_DEVICE_ID',
+  deviceOnBehavior: {
+    behavior: 'adaptiveProfile', // 'lastValue' | 'adaptiveProfile'
+    profileId: 'YOUR_ADAPTIVE_PROFILE_ID', // only for 'adaptiveProfile'
+  },
+})
 ```
 
 #### [Light sensors](./src/api/lightSensors.ts)
@@ -526,6 +545,12 @@ await client.deviceSets.setAttributes({
   },
   transitionTime: 5000, // optional, in milliseconds
 })
+
+// only applies to the lights of the device set
+await client.deviceSets.setAdaptiveProfile({
+  id: 'YOUR_DEVICE_SET_ID',
+  adaptiveProfileId: 'YOUR_ADAPTIVE_PROFILE_ID', // null removes the adaptive profile
+})
 ```
 
 ### [Rooms](./src/api/rooms.ts)
@@ -575,6 +600,12 @@ await client.rooms.setAttributes({
     // ...
   },
   transitionTime: 5000, // optional
+})
+
+// only applies to the lights of the room
+await client.rooms.setAdaptiveProfile({
+  id: 'YOUR_ROOM_ID',
+  adaptiveProfileId: 'YOUR_ADAPTIVE_PROFILE_ID', // null removes the adaptive profile
 })
 ```
 
@@ -663,6 +694,49 @@ await client.scenese.delete({
 await client.scenes.update({
   id: 'YOUR_SCENE_ID',
   // ... all the fields from the create method
+})
+```
+
+### [Adaptive profiles](./src/api/adaptiveProfiles.ts)
+
+Adaptive profiles change the light level and color temperature of lights throughout the day, based on a schedule.
+
+To apply a profile, use the `setAdaptiveProfile` method of [lights](#lights), [device sets](#device-sets) or
+[rooms](#rooms).
+
+```typescript
+const adaptiveProfiles = await client.adaptiveProfiles.list()
+
+const { id } = await client.adaptiveProfiles.create({
+  name: 'A_CUSTOM_NAME',
+  adaptiveSchedule: [
+    {
+      startTime: '08:00',
+      lightLevel: 100,
+      colorTemperature: 4000,
+    },
+    {
+      startTime: '20:00',
+      lightLevel: 50,
+      colorTemperature: 2700,
+    },
+  ],
+})
+
+await client.adaptiveProfiles.delete({
+  id: 'YOUR_ADAPTIVE_PROFILE_ID',
+})
+
+await client.adaptiveProfiles.update({
+  id: 'YOUR_ADAPTIVE_PROFILE_ID',
+  name: 'A_NEW_CUSTOM_NAME',
+  adaptiveSchedule: [
+    {
+      startTime: '08:00',
+      lightLevel: 100,
+      colorTemperature: 2700,
+    },
+  ],
 })
 ```
 

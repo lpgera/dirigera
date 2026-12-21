@@ -92,5 +92,29 @@ export default (got: Got) => {
         })
         .json()
     },
+
+    async setAdaptiveProfile({
+      id,
+      adaptiveProfileId,
+    }: {
+      id: string
+      adaptiveProfileId: string | null
+    }) {
+      await got
+        .patch(`devices/set/${id}`, {
+          searchParams: {
+            deviceType: 'light',
+          },
+          json: [
+            {
+              adaptiveProfile:
+                adaptiveProfileId === null
+                  ? {}
+                  : { id: adaptiveProfileId, active: true },
+            },
+          ],
+        })
+        .json()
+    },
   }
 }

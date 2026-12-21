@@ -31,10 +31,12 @@ import electricalSensors from './api/electricalSensors.ts'
 import deviceSets from './api/deviceSets.ts'
 import rooms from './api/rooms.ts'
 import scenes from './api/scenes.ts'
+import adaptiveProfiles from './api/adaptiveProfiles.ts'
 import music from './api/music.ts'
 import users from './api/users.ts'
 
 export type DirigeraClient = Awaited<ReturnType<typeof createDirigeraClient>>
+export type { AdaptiveProfile } from './types/AdaptiveProfile.ts'
 export type { AirPurifier } from './types/device/AirPurifier.ts'
 export type { Blinds } from './types/device/Blinds.ts'
 export type { Capabilities } from './types/Capabilities.ts'
@@ -60,6 +62,9 @@ export type { User } from './types/User.ts'
 export type { WaterSensor } from './types/device/WaterSensor.ts'
 
 export type { Event } from './types/event/Event.ts'
+export type { AdaptiveProfileCreatedEvent } from './types/event/AdaptiveProfileCreatedEvent.ts'
+export type { AdaptiveProfileDeletedEvent } from './types/event/AdaptiveProfileDeletedEvent.ts'
+export type { AdaptiveProfileUpdatedEvent } from './types/event/AdaptiveProfileUpdatedEvent.ts'
 export type { DeviceAddedEvent } from './types/event/DeviceAddedEvent.ts'
 export type { DeviceConfigurationChangedEvent } from './types/event/DeviceConfigurationChangedEvent.ts'
 export type { DeviceDiscoveredEvent } from './types/event/DeviceDiscoveredEvent.ts'
@@ -213,6 +218,7 @@ export async function createDirigeraClient({
     deviceSets: deviceSets(gotInstance),
     rooms: rooms(gotInstance),
     scenes: scenes(gotInstance),
+    adaptiveProfiles: adaptiveProfiles(gotInstance),
     music: music(gotInstance),
     users: users(gotInstance),
     startListeningForUpdates(callback: (updateEvent: Event) => void) {

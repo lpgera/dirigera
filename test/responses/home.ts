@@ -29,6 +29,7 @@ import { hostUser, memberUser } from './user.ts'
 import { scene1, scene2 } from './scene.ts'
 import { room } from './room.ts'
 import { deviceSet } from './deviceSet.ts'
+import { adaptiveProfile } from './adaptiveProfile.ts'
 
 const home: Home = {
   hub,
@@ -71,6 +72,7 @@ const home: Home = {
     favorites: [],
     authorized: true,
   },
+  adaptiveProfiles: [adaptiveProfile],
 }
 
 home
