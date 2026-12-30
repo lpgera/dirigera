@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.2.1...HEAD)
+## [Unreleased](https://github.com/lpgera/dirigera/compare/v2.3.0...HEAD)
+
+-
+
+## [2.3.0](https://github.com/lpgera/dirigera/compare/v2.2.1...v2.3.0) - 2026-12-30
 
 - Add support for `motionSensor` scene triggers.
 - Add missing room icons (`rooms_band_aid`, `rooms_fire_extinguisher`, `rooms_medic`) and scene icons
